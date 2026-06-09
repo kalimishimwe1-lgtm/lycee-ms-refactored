@@ -1,0 +1,11 @@
+{
+    "name": "lycee-ms/school-management",
+    "description": "Multi-School Management System",
+    "require": {
+        "php": ">=7.4",
+        "dompdf/dompdf": "^2.0"
+    },
+    "config": {
+        "optimize-autoloader": true
+    }
+}

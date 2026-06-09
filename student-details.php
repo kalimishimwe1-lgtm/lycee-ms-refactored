@@ -1,0 +1,18 @@
+<?php
+require_once 'config.php';
+requireAdminLogin();
+$id=(int)$_GET['id'];
+$s=$conn->query("SELECT * FROM students WHERE id=$id")->fetch_assoc();
+if(!$s) redirect('admin-students.php');
+?>
+<!DOCTYPE html>
+<html>
+<head><title><?= htmlspecialchars($s['first_name']) ?> - Details</title><link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=DM+Sans&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"><style>
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'DM Sans',sans-serif;background:#0a0a0a;color:#f0ece4;padding:40px}.btn-bar{text-align:center;margin-bottom:30px}.btn{display:inline-flex;gap:8px;padding:10px 20px;border-radius:10px;text-decoration:none;margin:0 5px}.btn-primary{background:#c9a84c;color:#0a0a0a}.btn-outline{background:transparent;border:1px solid #2a2a2a;color:#f0ece4}.card{max-width:800px;margin:0 auto;background:#161616;border:1px solid #2a2a2a;border-radius:20px;padding:40px}.header{text-align:center}.reg-code{font-size:24px;font-weight:bold;color:#c9a84c;margin:20px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:30px 0}.item{border-bottom:1px solid #2a2a2a;padding-bottom:8px}.label{font-size:0.7rem;color:#8a8578}.value{font-weight:500}.status{display:inline-block;padding:4px 12px;border-radius:20px}.status-approved{background:rgba(46,204,113,0.15);color:#2ecc71}.footer{text-align:center;margin-top:40px;font-size:0.7rem}@media print{.btn-bar{display:none}body{background:white;color:black;padding:20px}.card{background:white;border:1px solid #ccc}.item{border-bottom:1px solid #ccc}.label{color:#666}.reg-code{color:#c9a84c}}
+</style></head>
+<body><div class="btn-bar"><button onclick="window.print()" class="btn btn-primary"><i class="fas fa-print"></i> Print / PDF</button><a href="admin-students.php" class="btn btn-outline"><i class="fas fa-arrow-left"></i> Back</a></div>
+<div class="card" id="printArea"><div class="header"><svg width="60" viewBox="0 0 100 100"><path d="M50 5 L90 20 L90 55 Q90 85 50 97 Q10 85 10 55 L10 20 Z" fill="none" stroke="#c9a84c" stroke-width="2.5"/></svg><h2>LYCEE DE MUHURA</h2><p>Student Registration Details</p></div><div class="reg-code">Code: <?= $s['registration_code'] ?></div>
+<div class="grid"><div class="item"><div class="label">Full Name</div><div class="value"><?= htmlspecialchars($s['first_name'].' '.$s['last_name']) ?></div></div><div class="item"><div class="label">Email</div><div class="value"><?= htmlspecialchars($s['email']) ?></div></div><div class="item"><div class="label">Phone</div><div class="value"><?= htmlspecialchars($s['phone']) ?></div></div><div class="item"><div class="label">Level</div><div class="value"><?= $s['level'] ?></div></div><div class="item"><div class="label">Parent Name</div><div class="value"><?= htmlspecialchars($s['parent_name']) ?></div></div><div class="item"><div class="label">Parent Phone</div><div class="value"><?= htmlspecialchars($s['parent_phone']) ?></div></div><div class="item"><div class="label">Address</div><div class="value"><?= nl2br(htmlspecialchars($s['address'])) ?></div></div><div class="item"><div class="label">Status</div><div class="value"><span class="status status-<?= $s['status'] ?>"><?= ucfirst($s['status']) ?></span></div></div><div class="item"><div class="label">Registration Date</div><div class="value"><?= date('F d, Y',strtotime($s['created_at'])) ?></div></div></div>
+<div class="footer">Official document - Lycee de Muhura<br>Printed: <?= date('Y-m-d H:i') ?></div></div>
+</body>
+</html>
